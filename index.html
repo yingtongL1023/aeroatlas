@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060d19">
+<title>AeroAtlas · Global Airport Explorer</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="brand" data-title="reset" title="Back to start"><img src="assets/logo.svg" alt=""><span>Aero<b>Atlas</b></span></button>
+  <nav data-aria-label="modes" aria-label="Modes">
+    <button data-mode="explore" class="active"><i data-icon="globe"></i><span data-text="explore">Explore</span></button>
+    <button data-mode="voronoi" data-title="zones" title="Spherical Voronoi"><i data-icon="cells"></i><span data-text="zonesTab">Nearest</span></button>
+    <button data-mode="measure"><i data-icon="route"></i><span data-text="measure">Distance</span></button>
+    <button data-mode="opposite"><i data-icon="orbit"></i><span data-text="opposite">Antipode</span></button>
+  </nav>
+  <div class="actions">
+    <button id="language" type="button" aria-label="Switch to Chinese" title="Switch to Chinese"><span lang="zh-CN">中文</span></button>
+    <button id="random" data-title="random" title="Random airport"><i data-icon="shuffle"></i><span data-text="random">Random airport</span></button>
+    <button id="help" data-aria-label="help" aria-label="Help"><i data-icon="help"></i></button>
+  </div>
+</header>
+<main>
+  <canvas id="sky"></canvas>
+  <canvas id="earth" data-aria-label="globe" aria-label="Airport globe. Drag to rotate, scroll to zoom and click to select a location." tabindex="0"></canvas>
+  <div id="tooltip" hidden></div>
+  <aside>
+    <div class="search panel">
+      <i data-icon="search"></i>
+      <input id="query" type="search" autocomplete="off" spellcheck="false" data-aria-label="search" aria-label="Search airports" data-placeholder="placeholder" placeholder="Airport, city or code">
+      <kbd>/</kbd>
+      <button id="coords" data-aria-label="coords" aria-label="Enter coordinates" data-title="coords" title="Enter coordinates"><i data-icon="cross"></i></button>
+      <div id="matches" class="panel" hidden></div>
+    </div>
+    <section id="details" hidden class="panel" aria-live="polite"></section>
+  </aside>
+  <div class="filter">
+    <button id="filters" class="panel" aria-expanded="false" data-title="filter" title="Filter airports"><i data-icon="layers"></i><span>All airports</span><i data-icon="down"></i></button>
+    <div id="options" class="panel" hidden></div>
+  </div>
+  <div id="tools">
+    <button id="home" class="panel" data-title="home" title="Reset view" data-aria-label="home" aria-label="Reset view"><i data-icon="focus"></i></button>
+    <div class="panel">
+      <button id="plus" data-aria-label="zoomIn" aria-label="Zoom in" data-title="zoomIn" title="Zoom in"><i data-icon="plus"></i></button>
+      <button id="minus" data-aria-label="zoomOut" aria-label="Zoom out" data-title="zoomOut" title="Zoom out"><i data-icon="minus"></i></button>
+    </div>
+  </div>
+  <div id="hints"><span><i data-icon="hand"></i><span data-text="drag">Drag to rotate</span></span><span><i data-icon="mouse"></i><span data-text="scroll">Scroll to zoom</span></span><span><i data-icon="pin"></i><span data-text="click">Click to find nearby airports</span></span></div>
+  <div id="notice" hidden role="status"></div>
+</main>
+<footer>
+  <div><em></em><span id="count"></span></div>
+  <div id="readout"></div>
+  <button id="source">OurAirports　·　Natural Earth <i data-icon="info"></i></button>
+</footer>
+<dialog id="modal"><button id="dismiss" data-aria-label="close" aria-label="Close"><i data-icon="x"></i></button><div id="content"></div></dialog>
+<script src="assets/d3.min.js"></script>
+<script src="assets/topojson-client.min.js"></script>
+<script src="assets/world.js"></script>
+<script src="assets/airports.js"></script>
+<script src="geo.js"></script>
+<script src="globe.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
